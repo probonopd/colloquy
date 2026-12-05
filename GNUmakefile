@@ -11,6 +11,12 @@ PACKAGE_NAME = colloquy
 
 include $(GNUSTEP_MAKEFILES)/common.make
 
+# The app's stand-in headers (WebKit, Security, AddressBook, ...) must win
+# over a system copy of the same framework. Some GNUstep installs (NextBSD's
+# gnustep-make) put -I$(GNUSTEP_SYSTEM_HEADERS) in CPPFLAGS, which comes
+# before ADDITIONAL_CPPFLAGS, so put gnustep-app ahead of it there.
+CPPFLAGS := -I$(CURDIR)/gnustep-app $(CPPFLAGS)
+
 APP_NAME = Colloquy
 
 # Chat Core is built first as a subproject; the app links against it.

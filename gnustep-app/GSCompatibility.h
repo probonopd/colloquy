@@ -150,7 +150,11 @@ extern NSString * const NSScrollViewDidEndLiveScrollNotification;
 typedef uint32_t io_registry_entry_t;
 typedef uint32_t io_object_t;
 typedef uint32_t kern_return_t;
+// GNUstep's CoreFoundation (libs-corebase), which <Cocoa/Cocoa.h> pulls in
+// where it is installed, already declares mach_port_t on non-Apple systems.
+#ifndef __COREFOUNDATION_CFRUNLOOP_H__
 typedef uint32_t mach_port_t;
+#endif
 typedef io_object_t io_iterator_t;
 #define MACH_PORT_NULL ((mach_port_t)0)
 #define KERN_SUCCESS 0

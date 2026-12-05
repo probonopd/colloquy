@@ -26,9 +26,16 @@ enum {
 	errSecSuccess = 0,
 	errSecItemNotFound = -25300,
 	errSecParam = -50,
-	errSecInvalidItemRef = -25260,
-	noErr = 0
+	errSecInvalidItemRef = -25260
 };
+
+// noErr comes from libs-base's GSVersionMacros.h on non-Apple systems since
+// libs-base 1.32 (and in builds carrying that change). Foundation is imported
+// above, so where base declares it that enum is already in scope; a macro
+// with the same value covers older bases without redefining it.
+#ifndef noErr
+#define noErr 0
+#endif
 
 enum {
 	kSecProtocolFTP = 0,
